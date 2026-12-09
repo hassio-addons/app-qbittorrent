@@ -9,7 +9,7 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 RUN \
   apk add --no-cache \
     nginx=1.30.8-r2 \
-    python3=3.14.10-r2 \
+    python3=3.14.11-r0 \
     qbittorrent-nox=5.2.1-r0 \
     qt6-qtbase-sqlite=6.11.1-r0 \
     qt6-qtbase=6.11.1-r0 \
