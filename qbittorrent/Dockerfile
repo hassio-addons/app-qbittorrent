@@ -10,9 +10,9 @@ RUN \
   apk add --no-cache \
     nginx=1.30.9-r0 \
     python3=3.14.11-r0 \
-    qbittorrent-nox=5.2.1-r0 \
-    qt6-qtbase-sqlite=6.11.1-r0 \
-    qt6-qtbase=6.11.1-r0 \
+    qbittorrent-nox=5.3.1-r1 \
+    qt6-qtbase-sqlite=6.12.1-r0 \
+    qt6-qtbase=6.12.1-r0 \
   \
   && rm -f -r \
     /etc/nginx \
