@@ -4,6 +4,9 @@ server {
     include /etc/nginx/includes/server_params.conf;
     include /etc/nginx/includes/proxy_params.conf;
 
+    # Home Assistant compresses for the browser, and would unpack this first.
+    gzip off;
+
     # Ingress hands the panel out inside an iframe belonging to Home Assistant,
     # and parts of the WebUI take for granted that the window above them is
     # qBittorrent's own. That holds for the dialogs, which really are framed by
