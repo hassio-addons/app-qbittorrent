@@ -7,16 +7,16 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 # Setup base
 RUN \
-  apk add --no-cache \
-    nginx=1.30.9-r0 \
-    python3=3.14.11-r0 \
-    qbittorrent-nox=5.3.1-r1 \
-    qt6-qtbase-sqlite=6.12.1-r0 \
-    qt6-qtbase=6.12.1-r0 \
-  \
-  && rm -f -r \
-    /etc/nginx \
-    /tmp/*
+    apk add --no-cache \
+        nginx=1.30.9-r0 \
+        python3=3.14.11-r0 \
+        qbittorrent-nox=5.3.1-r1 \
+        qt6-qtbase-sqlite=6.12.1-r0 \
+        qt6-qtbase=6.12.1-r0 \
+    \
+    && rm -f -r \
+        /etc/nginx \
+        /tmp/*
 
 # Copy root filesystem
 COPY rootfs /
