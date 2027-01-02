@@ -114,3 +114,22 @@ if bashio::config.true 'ssl'; then
 else
     set_config 'Preferences' 'WebUI\HTTPS\Enabled' 'false'
 fi
+
+# qBittorrent refuses every request for a port that is not the one it listens on
+# itself. That breaks the web interface as soon as it is published as another
+# number, so the check has to go in that case. It is a part of the validation of
+# the Host header, which allows every name unless somebody chose their own, so
+# nothing else is lost. Those names are worth more than the number of the port.
+port=$(bashio::app.port '8080/tcp')
+if bashio::var.has_value "${port}" && [[ "${port}" != '8080' ]] \
+    && ! grep -qF 'WebUI\HostHeaderValidation=false' "${CONFIG}"; then
+    domains=$(sed -n 's/^WebUI\\ServerDomains=//p' "${CONFIG}")
+    if [[ "${domains:-*}" == '*' ]]; then
+        set_config 'Preferences' 'WebUI\HostHeaderValidation' 'false'
+    else
+        bashio::log.warning \
+            "The web interface is published as port ${port}, but it only works as port 8080"
+        bashio::log.warning \
+            'while qBittorrent is set to only allow certain server domains.'
+    fi
+fi
