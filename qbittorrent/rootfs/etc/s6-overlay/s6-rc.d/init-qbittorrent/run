@@ -20,8 +20,8 @@ set_config() {
     local value=${3}
 
     CONFIG_SECTION="${section}" \
-    CONFIG_KEY="${key}" \
-    CONFIG_VALUE="${value}" \
+        CONFIG_KEY="${key}" \
+        CONFIG_VALUE="${value}" \
         awk '
             function flush_pending(   i) {
                 for (i = 1; i <= npending; i++) print pending[i]
